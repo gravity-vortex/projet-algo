@@ -19,7 +19,7 @@ void afficher_menu_proprietaire() {
     printf("1. approvisionner\n");
     printf("2. clôturer la journée\n");
     printf("3.  arrêter la machine\n");
-    printf("5. Retour au menu principal\n");
+    printf("4. Retour au menu principal\n");
     printf("Que souhaitez-vous faire ?\n");
 }
 
