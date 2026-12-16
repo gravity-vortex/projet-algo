@@ -16,18 +16,20 @@ ISEN 1 · Algorithmique et langage C · Décembre 2026
 
 | Membre | Rôle | Module(s) |
 |---|---|---|
-| _Nom 1_ | Chef de projet | _à remplir_ |
-| _Nom 2_ | Responsable des envois | _à remplir_ |
-| _Nom 3_ | _à remplir_ | _à remplir_ |
+| _Alexis TAN_ | Chef de projet | _Statistiques_ |
+| _Théo SCARONNE_ | Responsable des envois | _Caisse_ |
+| _Aaron EUSTACHE_ | _Git_ | _Interface_ |
+| _Matt VAN HAVER_ | _Git_ | _Boissons_ |
+
 
 ## Modules
 
 | Module | Fichiers | Responsable |
 |---|---|---|
-| 1. Caisse | `caisse.h` / `caisse.c` | _à remplir_ |
-| 2. Boissons | `boissons.h` / `boissons.c` | _à remplir_ |
-| 3. Interface | `interface.h` / `interface.c`, `main.c` | _à remplir_ |
-| 4. Statistiques | `stats.h` / `stats.c` | _à remplir_ |
+| 1. Caisse | `caisse.h` / `caisse.c` | _Théo Scaronne_ |
+| 2. Boissons | `boissons.h` / `boissons.c` | _Matt VAN HAVER_ |
+| 3. Interface | `interface.h` / `interface.c`, `main.c` | _Aaron EUSTACHE_ |
+| 4. Statistiques | `stats.h` / `stats.c` | _Alexis TAN_ |
 
 ## Planning
 
