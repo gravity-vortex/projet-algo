@@ -19,10 +19,10 @@ Tous les montants sont en **centimes**, dans des entiers (`120` pour 1,20 €).
 
 | Membre | Compte GitHub | Module | Rôle |
 |---|---|---|---|
-| Alexis TAN | [@pseudo](https://github.com/pseudo) | Statistiques | Chef de projet |
+| Alexis TAN | [@pseudo](https://github.com/AlexisLeChauve) | Statistiques | Chef de projet |
 | Théo SCARONNE | [@pseudo](https://github.com/pseudo) | Caisse | Responsable des envois |
 | Aaron EUSTACHE | [@pseudo](https://github.com/pseudo) | Interface + `main.c` | Git : pull requests et fusions |
-| Matt VAN HAVER | [@pseudo](https://github.com/pseudo) | Boissons | Git : versions, tags et `CHANGELOG.md` |
+| Matt VAN HAVER | [@pseudo](https://github.com/MattroXx8) | Boissons | Git : versions, tags et `CHANGELOG.md` |
 
 **Rôles**
 
