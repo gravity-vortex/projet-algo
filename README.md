@@ -19,10 +19,10 @@ Tous les montants sont en **centimes**, dans des entiers (`120` pour 1,20 €).
 
 | Membre | Compte GitHub | Module | Rôle |
 |---|---|---|---|
-| Alexis TAN | [@pseudo](https://github.com/AlexisLeChauve) | Statistiques | Chef de projet |
-| Théo SCARRONE | [@pseudo](https://github.com/gravity-vortex) | Caisse | Responsable des envois |
-| Aaron EUSTACHE | [@pseudo](https://github.com/aaroneustache15-ops) | Interface + `main.c` | Git : pull requests et fusions |
-| Matt VAN HAVER | [@pseudo](https://github.com/MattroXx8) | Boissons | Git : versions, tags et `CHANGELOG.md` |
+| Alexis TAN | [@Alexis](https://github.com/AlexisLeChauve) | Statistiques | Chef de projet |
+| Théo SCARRONE | [@Théo](https://github.com/gravity-vortex) | Caisse | Responsable des envois |
+| Aaron EUSTACHE | [@Aaron](https://github.com/aaroneustache15-ops) | Interface + `main.c` | Git : pull requests et fusions |
+| Matt VAN HAVER | [@Matt](https://github.com/MattroXx8) | Boissons | Git : versions, tags et `CHANGELOG.md` |
 
 **Rôles**
 
