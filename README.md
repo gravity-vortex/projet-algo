@@ -1,3 +1,3 @@
-# projet-webdev
+# projet-algo
 
 PROJET ALGO
