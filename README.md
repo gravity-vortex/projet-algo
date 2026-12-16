@@ -35,7 +35,7 @@ ISEN 1 · Algorithmique et langage C · Décembre 2026
 
 | Période | Objectif | Prévu | Réel |
 |---|---|---|---|
-| 16/12 | Équipe déclarée | 16/12 | |
+| 16/12 | Équipe déclarée | 16/12 | 16/12 |
 | 17/12 – 18/12 | Dépôt, README, 4 `.h`, issues (Jalon 1) | 18/12 | |
 | 19/12 – 27/12 | Une vente complète qui compile, tag `v0.x` (Jalon 2) | 27/12 | |
 | 28/12 – 02/01 | Version cible `v1.0`, puis évolutions `v1.1`… | 02/01 | |
