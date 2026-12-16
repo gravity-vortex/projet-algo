@@ -35,7 +35,7 @@ Tous les montants sont en **centimes**, dans des entiers (`120` pour 1,20 €).
 
 | Module | Fichiers | Contenu | Responsable | Fiche |
 |---|---|---|---|---|
-| 1. Caisse | `caisse.h` / `caisse.c` | Structure `Caisse`, encaissement, calcul du rendu, remboursement, état de la caisse | Théo SCARONNE | [docs/fiche-caisse.md](docs/fiche-caisse.md) |
+| 1. Caisse | `caisse.h` / `caisse.c` | Structure `Caisse`, encaissement, calcul du rendu, remboursement, état de la caisse | Théo SCARRONE | [docs/fiche-caisse.md](docs/fiche-caisse.md) |
 | 2. Boissons | `boissons.h` / `boissons.c` | Structure `Boisson` (nom, prix, stock), catalogue, menu, stocks | Matt VAN HAVER | [docs/fiche-boissons.md](docs/fiche-boissons.md) |
 | 3. Interface | `interface.h` / `interface.c`, `main.c` | Menus, saisies contrôlées, code propriétaire, déroulé d'une vente, boucle principale | Aaron EUSTACHE | [docs/fiche-interface.md](docs/fiche-interface.md) |
 | 4. Statistiques | `stats.h` / `stats.c` | Tableau 2D des ventes, bilan du jour et de la semaine, recettes | Alexis TAN | [docs/fiche-stats.md](docs/fiche-stats.md) |
