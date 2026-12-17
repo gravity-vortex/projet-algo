@@ -1,4 +1,4 @@
-//Module Statistiques - Responsable : Matt Van Haver
+//Module Boissons - Responsable : Matt Van Haver
 #ifndef BOISSONS_H
 #define BOISSONS_H
 
