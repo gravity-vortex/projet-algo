@@ -1,3 +1,5 @@
+//Module Caisse - Responsable : Théo Scarrone
+
 #ifndef CAISSE_H
 #define CAISSE_H
 
