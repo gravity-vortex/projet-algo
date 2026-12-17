@@ -1,5 +1,5 @@
-#ifndef CAIISE_H
-#define CAIISE_H
+#ifndef CAISSE_H
+#define CAISSE_H
 
 #define NB_PIECES 6
 
