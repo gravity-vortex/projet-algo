@@ -1,3 +1,4 @@
+//Module Statistiques - Responsable : Alexis TAN
 #ifndef STATS_H
 #define STATS_H
 
