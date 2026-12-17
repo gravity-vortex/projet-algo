@@ -100,8 +100,7 @@ make clean      # supprime les fichiers compilés
 - `docs/fiche-*.md` : une fiche par module, écrite par son responsable
 - `CHANGELOG.md` : notes de version
 
+
 ## Usage de l'IA
 
-| Qui | Outil | Pour quoi faire |
-|---|---|---|
-| _à remplir_ | _ex. Claude_ | _ex. organisation du README, explications sur Git_ |
+Nous avons utilisé Claude (Anthropic) pour nous aider à organiser le projet : rédaction et relecture des issues, explications sur Git et sur le C.
