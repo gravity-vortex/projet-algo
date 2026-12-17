@@ -1,8 +1,8 @@
 CFLAGS = -Wall -Wextra -g
 
 all: distributeur
-        $(MAKE) clean
-        ./distributeur
+		$(MAKE) clean
+		./distributeur
 
 distributeur: main.o interface.o boissons.o caisse.o stats.o
         gcc main.o interface.o boissons.o caisse.o stats.o -o distributeur
