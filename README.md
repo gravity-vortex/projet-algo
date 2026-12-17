@@ -57,8 +57,8 @@ Le responsable de chaque module est aussi nommé en tête de ses fichiers.
 | Période | Objectif | Qui | Prévu | Réel |
 |---|---|---|---|---|
 | 16/12 | Équipe déclarée, rôles choisis | Théo | 16/12 | 16/12 |
-| 17/12 | Réunion 1 : écrire les 4 `.h` ensemble | Tous | 17/12 | |
-| 17/12 – 18/12 | Dépôt, README, `.h`, issues, Makefile (Jalon 1) | Tous | 18/12 | |
+| 17/12 | Réunion 1 : écrire les 4 `.h` ensemble | Tous | 17/12 | 17/12 |
+| 17/12 – 18/12 | Dépôt, README, `.h`, issues (Jalon 1) | Tous | 18/12 | |
 | 19/12 – 23/12 | Chaque module codé sur sa branche, PR relues | Chacun | 23/12 | |
 | 24/12 – 27/12 | Intégration : une vente complète, tag `v0.1` (Jalon 2) | Aaron, Matt | 27/12 | |
 | 28/12 | Réunion 2 : point sur `v1.0` | Tous | 28/12 | |
@@ -100,8 +100,7 @@ make clean      # supprime les fichiers compilés
 - `docs/fiche-*.md` : une fiche par module, écrite par son responsable
 - `CHANGELOG.md` : notes de version
 
+
 ## Usage de l'IA
 
-| Qui | Outil | Pour quoi faire |
-|---|---|---|
-| _à remplir_ | _ex. Claude_ | _ex. organisation du README, explications sur Git_ |
+Nous avons utilisé Claude (Anthropic) pour nous aider à organiser le projet : rédaction et relecture des issues, explications sur Git et sur le C.
