@@ -7,5 +7,7 @@
 #define NB_BOISSONS 5
 
 void ajouter_vente(int ventes[NB_JOURS][NB_BOISSONS],int jour, int boisson);
-int calculer_recettes(int ventes[NB_JOURS][NB_BOISSONS], Boisson catalogue[NB_BOISSONS], int jour); 
+int calculer_recettes(int ventes[NB_JOURS][NB_BOISSONS], Boisson catalogue[NB_BOISSONS], int jour);
+void afficher_bilan_jour(int ventes[NB_JOURS][NB_BOISSONS], Boisson catalogue[NB_BOISSONS], int jour);
+void afficher_bilan_semaine(int ventes[NB_JOURS][NB_BOISSONS], Boisson catalogue[NB_BOISSONS]); 
 #endif //STATS_H
