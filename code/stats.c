@@ -22,3 +22,13 @@ void ajouter_vente(int ventes[NB_JOURS][NB_BOISSONS], int jour, int boisson)
 
     ventes[jour][boisson] = ventes[jour][boisson] + 1;
 }
+
+int calculer_recettes(int ventes[NB_JOURS][NB_BOISSONS], Boisson catalogue[NB_BOISSONS], int jour)
+{
+    int total = 0;
+    for (int boisson = 0; boisson < NB_BOISSONS; boisson++)
+    {
+        total = total + ventes[jour][boisson] * catalogue[boisson].prix;
+    }
+    return total;
+}
