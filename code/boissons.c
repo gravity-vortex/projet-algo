@@ -1,5 +1,4 @@
 //Module Boissons - Responsable : Matt Van Haver
-
 #include <stdio.h>
 #include <string.h>
 #include "boissons.h"
