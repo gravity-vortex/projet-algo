@@ -19,7 +19,7 @@ Boisson stock[MAX_TYPE_BOISSON] = {0};
 /* Initialise le stock avec une nouvelle boisson, son prix et une quantitée 
    retourne -1 si on n'a pas pu l'ajouter
 */
-int init_stock(char* nom, int prix, int quantitee)
+int boisson_init_stock(char* nom, int prix, int quantitee)
 {
     if (prix < 0 || quantitee < 0 || strlen(nom) >= MAX_TAILLE_NOM)
     {
@@ -31,7 +31,7 @@ int init_stock(char* nom, int prix, int quantitee)
         if (strcmp(stock[i].nom, nom) == 0)
         {
             stock[i].prix = prix;
-            stock[i].quantitee = quantitee;
+            stock[i].quantitee += quantitee;
             return i;
         }
     }
@@ -52,7 +52,7 @@ int init_stock(char* nom, int prix, int quantitee)
 /* Retourne le nombre restant en stock pour la boisson indiquée,
     ou -1 si la boisson n'existe pas
  */
-int quantitee(char* nom) 
+int boisson_quantitee(char* nom) 
 {
     for (int i = 0; i < MAX_TYPE_BOISSON; i++) 
     {
@@ -67,7 +67,7 @@ int quantitee(char* nom)
 /* Retourne le prix (en centimes) de la boisson,
     ou -1 si la boisson n'existe pas
  */
-int prix(char* nom)
+int boisson_prix(char* nom)
 {
     for (int i = 0; i< MAX_TYPE_BOISSON; i++)
     {
@@ -79,20 +79,58 @@ int prix(char* nom)
     return -1; // Boisson non trouvée
 }
 
+/* Vend une boisson et retire 1 au stock de cette boisson,
+   retourne la quantité restante
+   ou -1 s'il n'y en a plus assez
+ */
+int boisson_vente(char* nom)
+{
+    for (int i = 0; i < MAX_TYPE_BOISSON; i++)
+    {
+        if (strcmp(stock[i].nom, nom) == 0)
+        {
+            if (stock[i].quantitee > 0)
+            {
+                stock[i].quantitee--;
+                return stock[i].quantitee;
+            }
+            else
+            {
+                return -1; // Plus de stock
+            }
+        }
+    }
+    return -1; // Boisson non trouvée
+}
+
 
 // int main(void)
 // {
-//     if(init_stock("chocolat", -150, 3) != -1){printf("erreur");}
-//     if(init_stock("chocolat", 150, -3) != -1){printf("erreur");}
-//     if(init_stock("aaaaaaaaaaaaaaaaaaaa", 150, 3) != -1){printf("erreur");}
-//     if(init_stock("capuccino", 80, 3) == -1){printf("erreur");}
-//     if(init_stock("expresso", 70, 5) == -1){printf("erreur");}
-//     if(init_stock("chocolat", 120, 7) == -1){printf("erreur");}
-//     if(init_stock("thé citron", 110, 9) == -1){printf("erreur");}
-//     if(init_stock("potage", 180, 11) == -1){printf("erreur");}
-//     if(init_stock("coca", 200, 1) != -1){printf("erreur");}
-//     if(prix("chocolat") != 120){printf("erreur");}
-//     if(quantitee("chocolat") != 7){printf("erreur");}
+//     if(boisson_init_stock("chocolat", -150, 3) != -1){printf("erreur");}
+//     if(boisson_init_stock("chocolat", 150, -3) != -1){printf("erreur");}
+//     if(boisson_init_stock("aaaaaaaaaaaaaaaaaaaa", 150, 3) != -1){printf("erreur");}
 
+//     if(boisson_init_stock("capuccino", 80, 3) == -1){printf("erreur");}
+//     if(boisson_init_stock("expresso", 70, 5) == -1){printf("erreur");}
+//     if(boisson_init_stock("chocolat", 120, 7) == -1){printf("erreur");}
+//     if(boisson_init_stock("thé citron", 110, 9) == -1){printf("erreur");}
+//     if(boisson_init_stock("potage", 180, 11) == -1){printf("erreur");}
+//     if(boisson_init_stock("coca", 200, 1) != -1){printf("erreur");}
+
+//     if(boisson_prix("chocolat") != 120){printf("erreur");}
+//     if(boisson_quantitee("chocolat") != 7){printf("erreur");}
+
+//     if(boisson_init_stock("capuccino", 80, 1) == -1){printf("erreur");}
+//     if(boisson_quantitee("capuccino") != 4){printf("erreur");}
+
+//     if(boisson_vente("chocolat") != 6){printf("erreur");}
+//     if(boisson_vente("chocolat") != 5){printf("erreur");}
+//     if(boisson_vente("chocolat") != 4){printf("erreur");}
+//     if(boisson_vente("chocolat") != 3){printf("erreur");}
+//     if(boisson_vente("chocolat") != 2){printf("erreur");}
+//     if(boisson_vente("chocolat") != 1){printf("erreur");}
+//     if(boisson_vente("chocolat") != 0){printf("erreur");}
+//     if(boisson_vente("chocolat") != -1){printf("erreur");}
+//     printf("Tests terminés\n");
 //     return 0;
 // }
