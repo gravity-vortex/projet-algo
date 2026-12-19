@@ -58,7 +58,7 @@ Le responsable de chaque module est aussi nommé en tête de ses fichiers.
 |---|---|---|---|---|
 | 16/12 | Équipe déclarée, rôles choisis | Théo | 16/12 | 16/12 |
 | 17/12 | Réunion 1 : écrire les 4 `.h` ensemble | Tous | 17/12 | 17/12 |
-| 17/12 – 18/12 | Dépôt, README, `.h`, issues (Jalon 1) | Tous | 18/12 | |
+| 17/12 – 18/12 | Dépôt, README, `.h`, issues (Jalon 1) | Tous | 18/12 | 18/12 |
 | 19/12 – 23/12 | Chaque module codé sur sa branche, PR relues | Chacun | 23/12 | |
 | 24/12 – 27/12 | Intégration : une vente complète, tag `v0.1` (Jalon 2) | Aaron, Matt | 27/12 | |
 | 28/12 | Réunion 2 : point sur `v1.0` | Tous | 28/12 | |

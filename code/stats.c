@@ -2,20 +2,20 @@
 #include <stdio.h>
 #include "stats.h"
 
-void initialiser_ventes(int ventes[NB_JOURS][NB_BOISSONS])
+void initialiser_ventes(int ventes[NB_JOURS][MAX_TYPE_BOISSON])
 {
     for (int jour = 0; jour < NB_JOURS; jour++)
     {
-        for (int boisson = 0; boisson < NB_BOISSONS; boisson++)
+        for (int boisson = 0; boisson < MAX_TYPE_BOISSON; boisson++)
         {
             ventes[jour][boisson] = 0;
         }
     }
 }
 
-void ajouter_vente(int ventes[NB_JOURS][NB_BOISSONS], int jour, int boisson)
+void ajouter_vente(int ventes[NB_JOURS][MAX_TYPE_BOISSON], int jour, int boisson)
 {
-    if (jour < 0 || jour >= NB_JOURS || boisson < 0 || boisson >= NB_BOISSONS)
+    if (jour < 0 || jour >= NB_JOURS || boisson < 0 || boisson >= MAX_TYPE_BOISSON)
     {
         return;
     }
@@ -23,12 +23,43 @@ void ajouter_vente(int ventes[NB_JOURS][NB_BOISSONS], int jour, int boisson)
     ventes[jour][boisson] = ventes[jour][boisson] + 1;
 }
 
-int calculer_recettes(int ventes[NB_JOURS][NB_BOISSONS], Boisson catalogue[NB_BOISSONS], int jour)
+int calculer_recettes(int ventes[NB_JOURS][MAX_TYPE_BOISSON], Boisson catalogue[MAX_TYPE_BOISSON], int jour)
 {
     int total = 0;
-    for (int boisson = 0; boisson < NB_BOISSONS; boisson++)
+    if (jour < 0 || jour >= NB_JOURS)
+    {
+        return -1;
+    }
+    for (int boisson = 0; boisson < MAX_TYPE_BOISSON; boisson++)
     {
         total = total + ventes[jour][boisson] * catalogue[boisson].prix;
     }
     return total;
 }
+
+
+void afficher_bilan_jour(int ventes[NB_JOURS][MAX_TYPE_BOISSON], Boisson catalogue[MAX_TYPE_BOISSON], int jour)
+{
+    int nb_vendus;
+    int recette;
+    int total;
+
+    if (jour < 0 || jour >= NB_JOURS)
+    {
+        printf("Jour invalide.\n");
+        return;
+    }
+
+    printf("Bilan du jour %d\n", jour + 1);
+
+    for (int boisson = 0; boisson < MAX_TYPE_BOISSON; boisson++)
+    {
+        nb_vendus = ventes[jour][boisson];
+        recette = nb_vendus * catalogue[boisson].prix;
+        printf("%-12s : %d vendu(s), %d,%02d euros\n", catalogue[boisson].nom, nb_vendus, recette / 100, recette % 100);
+    }
+
+    total = calculer_recettes(ventes, catalogue, jour);
+    printf("Recette du jour : %d,%02d euros\n", total / 100, total % 100);
+}
+
