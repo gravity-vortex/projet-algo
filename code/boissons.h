@@ -6,7 +6,7 @@
 #define MAX_TYPE_BOISSON    5
 
 /* Initialise le stock avec une nouvelle boisson, son prix et une quantitée 
-   retourne -1 si la boisson n'existe pas
+   retourne -1 si on n'a pas pu l'ajouter
 */
 int init_stock(char* nom, int prix, int quantitee);
 
