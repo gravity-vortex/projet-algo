@@ -1,4 +1,5 @@
 //Module Boissons - Responsable : Matt Van Haver
+#include <stdio.h>
 #include <string.h>
 #include "boissons.h"
 
@@ -19,6 +20,22 @@ Boisson stock[MAX_TYPE_BOISSON] =
     {"thé citron", 0, 0},
     {"potage", 0, 0},
 };
+
+/* Initialise le stock avec une nouvelle boisson, son prix et une quantitée */
+int init_stock(char* nom, int prix, int quantitee)
+{
+    for(int i=0; i<MAX_TYPE_BOISSON; i++)
+    {
+        if (strcmp(stock[i].nom, nom) == 0)
+        {
+            stock[i].prix = prix;
+            stock[i].quantitee = quantitee;
+            return i;
+        }
+    }
+
+    return -1;
+}
 
 /* Retourne le nombre restant en stock pour la boisson indiquée,
     ou -1 si la boisson n'existe pas
@@ -49,3 +66,12 @@ int prix(char* nom)
     }
     return -1; // Boisson non trouvée
 }
+
+/*
+int main(void)
+{
+    init_stock("chocolat", 150, 3);
+    printf("prix :%d\nquantitée :%d", prix("chocolat"), quantitee("chocolat"));
+    return 0;
+}
+*/

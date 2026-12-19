@@ -5,8 +5,10 @@
 /* Nombre maximum de types de boisson */
 #define MAX_TYPE_BOISSON    5
 
-/* Initialise le stock avec une nouvelle boisson, son prix et une quantitée */
-void init_stock(char* nom, int prix, int quantitee);
+/* Initialise le stock avec une nouvelle boisson, son prix et une quantitée 
+   retourne -1 si la boisson n'existe pas
+*/
+int init_stock(char* nom, int prix, int quantitee);
 
 /* Retourne le nombre restant en stock pour la boisson indiquée,
     ou -1 si la boisson n'existe pas
