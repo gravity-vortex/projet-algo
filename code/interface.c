@@ -3,11 +3,6 @@
 
 void afficher_menu() {
     printf("=== Menu des boissons ===\n");
-    printf("1. cappuccino 0,80 €\n");
-    printf("2. expresso 0,70 €\n");
-    printf("3. chocolat 1,20 €\n");
-    printf("4. thé citron 1,10 €\n");
-    printf("5. potage 1,80 €\n");
     printf("Paramètres machine (code propriétaire requis) :\n");
     printf("6. état de la caisse\n");
     printf("7. menu propriétaire\n");
