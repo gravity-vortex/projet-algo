@@ -63,3 +63,26 @@ void afficher_bilan_jour(int ventes[NB_JOURS][MAX_TYPE_BOISSON], Boisson catalog
     printf("Recette du jour : %d,%02d euros\n", total / 100, total % 100);
 }
 
+void afficher_bilan_semaine(int ventes[NB_JOURS][MAX_TYPE_BOISSON], Boisson catalogue[MAX_TYPE_BOISSON])
+{
+    int nb_vendus;
+    int recette;
+    int total = 0;
+
+    printf("Bilan de la semaine\n");
+
+    for (int boisson = 0; boisson < MAX_TYPE_BOISSON; boisson++)
+    {
+        nb_vendus = 0;
+        for (int jour = 0; jour < NB_JOURS; jour++)
+        {
+            nb_vendus = nb_vendus + ventes[jour][boisson];
+        }
+
+        recette = nb_vendus * catalogue[boisson].prix;
+        total = total + recette;
+        printf("%-12s : %d vendu(s), %d,%02d euros\n", catalogue[boisson].nom, nb_vendus, recette / 100, recette % 100);
+    }
+
+    printf("Recette de la semaine : %d,%02d euros\n", total / 100, total % 100);
+}
