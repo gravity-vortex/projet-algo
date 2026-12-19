@@ -1,4 +1,5 @@
 //Module Boissons - Responsable : Matt Van Haver
+#include <string.h>
 #include "boissons.h"
 
 /* Représente une boisson dans le stock */
@@ -17,4 +18,15 @@ Boisson stock[MAX_TYPE_BOISSON] = {
     {"potage", 0, 0},
 };
 
+/* Retourne le nombre restant en stock pour la boisson indiquée,
+    ou -1 si la boisson n'existe pas
+ */
+int quantitee(char* nom) {
+    for (int i = 0; i < MAX_TYPE_BOISSON; i++) {
+        if (strcmp(stock[i].nom, nom) == 0) {
+            return stock[i].quantitee;
+        }
+    }
+    return -1; // Boisson non trouvée
+}
 
