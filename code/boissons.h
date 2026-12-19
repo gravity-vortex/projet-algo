@@ -2,7 +2,7 @@
 #ifndef BOISSONS_H
 #define BOISSONS_H
 
-void stock();
+void NB_BOISSONS();
 void boissons();
 void prix();
 
