@@ -1,6 +1,7 @@
 //Module Boissons - Responsable : Matt Van Haver
 #include <stdio.h>
 #include <string.h>
+#include <string.h>
 #include "boissons.h"
 
 #define MAX_TAILLE_NOM 20
