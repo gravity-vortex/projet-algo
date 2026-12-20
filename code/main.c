@@ -12,11 +12,10 @@ int main() {
     int choix_approvisionnement;
 
     printf("Entrez le code du proprietaire : ");
-    scanf("%d", &code_proprietaire);
-
+    code_proprietaire = saisir_entier(1, 9999);
     while (1) {
         afficher_menu();
-        scanf("%d", &choix);
+        choix = saisir_entier(1, 7);
 
         switch (choix) {
             case 1:
@@ -36,7 +35,7 @@ int main() {
                 break;
             case 6:
                 printf("veuillez entrer le code du proprietaire : ");
-                scanf("%d", &code_saisi);
+                code_saisi = saisir_entier(1, 9999);
                 if (code_saisi == code_proprietaire) {
                     // à compléter
                 } 
@@ -46,14 +45,14 @@ int main() {
                 break;
             case 7:
                 printf("veuillez entrer le code du proprietaire : ");
-                scanf("%d", &code_saisi);
+                code_saisi = saisir_entier(1, 9999);
                 if (code_saisi == code_proprietaire) {
                     afficher_menu_proprietaire();
-                    scanf("%d", &choix_proprietaire);
+                    choix_proprietaire = saisir_entier(1, 4);
                     switch (choix_proprietaire) {
                         case 1:
                             afficher_menu_approvisionnement();
-                            scanf("%d", &choix_approvisionnement);
+                            choix_approvisionnement = saisir_entier(1, 6);
                             switch (choix_approvisionnement) {
                                 case 1:
                                     // à compléter

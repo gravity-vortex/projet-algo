@@ -2,8 +2,28 @@
 #ifndef BOISSONS_H
 #define BOISSONS_H
 
-void NB_BOISSONS();
-void boissons();
-void prix();
+/* Nombre maximum de types de boisson */
+#define MAX_TYPE_BOISSON    5
+
+/* Initialise le stock avec une nouvelle boisson, son prix et une quantitée 
+   retourne -1 si on n'a pas pu l'ajouter
+*/
+int boisson_init_stock(char* nom, int prix, int quantitee);
+
+/* Retourne le nombre restant en stock pour la boisson indiquée,
+    ou -1 si la boisson n'existe pas
+ */
+int boisson_quantitee(char* nom);
+
+/* Retourne le prix (en centimes) de la boisson,
+    ou -1 si la boisson n'existe pas
+ */
+int boisson_prix(char* nom);
+
+/* Vend une boisson et retire 1 au stock de cette boisson,
+   retourne la quantité restante
+   ou -1 s'il n'y en a plus assez
+ */
+int boisson_vente(char* nom);
 
 #endif //BOISSONS_H
