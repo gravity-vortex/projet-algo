@@ -108,3 +108,60 @@ int calculer_rendu(int caisse[], int montant, int rendu[], int taille)
     }
 }
 
+int encaisser(int caisse[], int paiement[], int prix, int rendu[], int taille)
+{
+    int i;
+    int a_rendre = total_pieces(paiement, taille) - prix;
+
+    if (a_rendre < 0)
+    {
+        return 0;
+    }
+
+    for (i = 0; i < taille; i++)
+    {
+        caisse[i] = caisse[i] + paiement[i];
+    }
+
+    if (calculer_rendu(caisse, a_rendre, rendu, taille) == 1)
+    {
+        for (i = 0; i < taille; i++)
+        {
+            caisse[i] = caisse[i] - rendu[i];
+        }
+        return 1;
+    }
+    else
+    {
+        for (i = 0; i < taille; i++)
+        {
+            caisse[i] = caisse[i] - paiement[i];
+        }
+        return 0;
+    }
+}
+
+void afficher_pieces(int pieces[], int taille)
+{
+    int i;
+    for (i = 0; i < taille; i++)
+    {
+        if (pieces[i] > 0)
+        {
+            printf("%d x %d,%02d euros\n", pieces[i], valeur_piece(i) / 100, valeur_piece(i) % 100);
+        }
+    }
+}
+
+void afficher_etat_caisse(int caisse[], int taille)
+{
+    int i;
+    int total = total_pieces(caisse, taille);
+
+    printf("--- Etat de la caisse ---\n");
+    for (i = 0; i < taille; i++)
+    {
+        printf("Pieces de %d,%02d euros : %d\n", valeur_piece(i) / 100, valeur_piece(i) % 100, caisse[i]);
+    }
+    printf("Total : %d,%02d euros\n", total / 100, total % 100);
+}
