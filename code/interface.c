@@ -1,3 +1,4 @@
+//Module Interface - Responsable : Aaron EUSTACHE
 #include <stdio.h>
 #include "interface.h"
 
@@ -29,11 +30,12 @@ void afficher_menu_approvisionnement() {
     printf("Que souhaitez-vous faire ?\n");
 }
 
-void afficher_montant_en_euros(centimes) {
-    printf("%d\n", centimes/100);
+void afficher_montant_en_euros(int centimes) {
+    printf("%d,%02d EUR", centimes / 100, centimes % 100);
 }
 
-int saisirEntier(int min, int max) {
+
+int saisir_entier(int min, int max) {
     int nombre;
     int resultat;
 
