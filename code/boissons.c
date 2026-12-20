@@ -1,7 +1,7 @@
 //Module Boissons - Responsable : Matt Van Haver
 #include <stdio.h>
 #include <string.h>
-#include <string.h>
+#include <limits.h>
 #include "boissons.h"
 
 #define MAX_TAILLE_NOM 20
@@ -32,7 +32,15 @@ int boisson_init_stock(char* nom, int prix, int quantitee)
         if (strcmp(stock[i].nom, nom) == 0)
         {
             stock[i].prix = prix;
-            stock[i].quantitee += quantitee;
+            if (stock[i].quantitee > INT_MAX - quantitee)
+            {
+                return -1; // depassement de capacité
+            }
+            else
+            {
+                stock[i].quantitee += quantitee;
+                return i;
+            }
             return i;
         }
     }
@@ -107,31 +115,33 @@ int boisson_vente(char* nom)
 
 // int main(void)
 // {
-//     if(boisson_init_stock("chocolat", -150, 3) != -1){printf("erreur");}
-//     if(boisson_init_stock("chocolat", 150, -3) != -1){printf("erreur");}
-//     if(boisson_init_stock("aaaaaaaaaaaaaaaaaaaa", 150, 3) != -1){printf("erreur");}
+//     if(boisson_init_stock("chocolat", -150, 3) != -1){printf("erreur\n");}
+//     if(boisson_init_stock("chocolat", 150, -3) != -1){printf("erreur\n");}
+//     if(boisson_init_stock("aaaaaaaaaaaaaaaaaaaa", 150, 3) != -1){printf("erreur\n");}
 
-//     if(boisson_init_stock("capuccino", 80, 3) == -1){printf("erreur");}
-//     if(boisson_init_stock("expresso", 70, 5) == -1){printf("erreur");}
-//     if(boisson_init_stock("chocolat", 120, 7) == -1){printf("erreur");}
-//     if(boisson_init_stock("thé citron", 110, 9) == -1){printf("erreur");}
-//     if(boisson_init_stock("potage", 180, 11) == -1){printf("erreur");}
-//     if(boisson_init_stock("coca", 200, 1) != -1){printf("erreur");}
+//     if(boisson_init_stock("capuccino", 80, 3) == -1){printf("erreur\n");}
+//     if(boisson_init_stock("expresso", 70, 5) == -1){printf("erreur\n");}
+//     if(boisson_init_stock("chocolat", 120, 7) == -1){printf("erreur\n");}
+//     if(boisson_init_stock("thé citron", 110, 9) == -1){printf("erreur\n");}
+//     if(boisson_init_stock("potage", 180, 11) == -1){printf("erreur\n");}
+//     if(boisson_init_stock("coca", 200, 1) != -1){printf("erreur\n");}
 
-//     if(boisson_prix("chocolat") != 120){printf("erreur");}
-//     if(boisson_quantitee("chocolat") != 7){printf("erreur");}
+//     if(boisson_prix("chocolat") != 120){printf("erreur\n");}
+//     if(boisson_quantitee("chocolat") != 7){printf("erreur\n");}
 
-//     if(boisson_init_stock("capuccino", 80, 1) == -1){printf("erreur");}
-//     if(boisson_quantitee("capuccino") != 4){printf("erreur");}
+//     if(boisson_init_stock("capuccino", 80, 1) == -1){printf("erreur\n");}
+//     if(boisson_quantitee("capuccino") != 4){printf("erreur\n");}
 
-//     if(boisson_vente("chocolat") != 6){printf("erreur");}
-//     if(boisson_vente("chocolat") != 5){printf("erreur");}
-//     if(boisson_vente("chocolat") != 4){printf("erreur");}
-//     if(boisson_vente("chocolat") != 3){printf("erreur");}
-//     if(boisson_vente("chocolat") != 2){printf("erreur");}
-//     if(boisson_vente("chocolat") != 1){printf("erreur");}
-//     if(boisson_vente("chocolat") != 0){printf("erreur");}
-//     if(boisson_vente("chocolat") != -1){printf("erreur");}
+//     if(boisson_init_stock("potage", 180, INT_MAX) != -1){printf("erreur\n");}
+
+//     if(boisson_vente("chocolat") != 6){printf("erreur\n");}
+//     if(boisson_vente("chocolat") != 5){printf("erreur\n");}
+//     if(boisson_vente("chocolat") != 4){printf("erreur\n");}
+//     if(boisson_vente("chocolat") != 3){printf("erreur\n");}
+//     if(boisson_vente("chocolat") != 2){printf("erreur\n");}
+//     if(boisson_vente("chocolat") != 1){printf("erreur\n");}
+//     if(boisson_vente("chocolat") != 0){printf("erreur\n");}
+//     if(boisson_vente("chocolat") != -1){printf("erreur\n");}
 //     printf("Tests terminés\n");
 //     return 0;
 // }
