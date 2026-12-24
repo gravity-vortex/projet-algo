@@ -10,8 +10,8 @@ void afficher_menu() {
     printf("4. thé citron 1,10 €\n");
     printf("5. potage 1,80 €\n");
     printf("Paramètres machine (code propriétaire requis) :\n");
-    printf("6. état de la caisse\n");
-    printf("7. menu propriétaire\n");
+    printf("8. état de la caisse\n");
+    printf("9. menu propriétaire\n");
     printf("Que souhaitez-vous faire ?\n");
 }
 
@@ -158,26 +158,14 @@ void approvisionner(int numero, Boisson stock[]) {
 // Cloture la journee : bilan du jour, puis passage au jour suivant
 // Retourne le numero du nouveau jour
 int cloturer_journee(int ventes[NB_JOURS][NB_BOISSONS], Boisson stock[], int jour) {
-    int i;
-    int recette;
-    int total_semaine = 0;
-
-    printf("=== Bilan du jour %d ===\n", jour + 1);
-    for (i = 0; i < NB_BOISSONS; i++) {
-        printf("%s : %d vendu(s)\n", stock[i].nom, ventes[jour][i]);
-    }
-    recette = calculer_recettes(ventes, stock, jour);
-    printf("Recette du jour : %d,%02d euros\n", recette / 100, recette % 100);
+    // Bilan du jour (module stats)
+    afficher_bilan_jour(ventes, stock, jour);
 
     jour = jour + 1;
 
     // Fin de la semaine : bilan de la semaine et remise a zero
     if (jour == NB_JOURS) {
-        for (i = 0; i < NB_JOURS; i++) {
-            total_semaine = total_semaine + calculer_recettes(ventes, stock, i);
-        }
-        printf("=== Bilan de la semaine ===\n");
-        printf("Recette de la semaine : %d,%02d euros\n", total_semaine / 100, total_semaine % 100);
+        afficher_bilan_semaine(ventes, stock);
         initialiser_ventes(ventes);
         jour = 0;
     }

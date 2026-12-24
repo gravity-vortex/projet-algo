@@ -19,10 +19,10 @@ Tous les montants sont en **centimes**, dans des entiers (`120` pour 1,20 €).
 
 | Membre | Compte GitHub | Module | Rôle |
 |---|---|---|---|
-| Alexis TAN | [@Alexis](https://github.com/AlexisLeChauve) | Statistiques | Chef de projet |
-| Théo SCARRONE | [@Théo](https://github.com/gravity-vortex) | Caisse | Responsable des envois |
-| Aaron EUSTACHE | [@Aaron](https://github.com/aaroneustache15-ops) | Interface + `main.c` | Git : pull requests et fusions |
-| Matt VAN HAVER | [@Matt](https://github.com/MattroXx8) | Boissons | Git : versions, tags et `CHANGELOG.md` |
+| Alexis TAN | [@AlexisLeChauve](https://github.com/AlexisLeChauve) | Statistiques | Chef de projet |
+| Théo SCARRONE | [@gravity-vortex](https://github.com/gravity-vortex) | Caisse | Responsable des envois |
+| Aaron EUSTACHE | [@aaroneustache15-ops](https://github.com/aaroneustache15-ops) | Interface + `main.c` | Git : pull requests et fusions |
+| Matt VAN HAVER | [@MattroXx8](https://github.com/MattroXx8) | Boissons | Git : versions, tags et `CHANGELOG.md` (repris par Théo SCARRONE à partir du 24/12) |
 
 **Rôles**
 
@@ -59,8 +59,8 @@ Le responsable de chaque module est aussi nommé en tête de ses fichiers.
 | 16/12 | Équipe déclarée, rôles choisis | Théo | 16/12 | 16/12 |
 | 17/12 | Réunion 1 : écrire les 4 `.h` ensemble | Tous | 17/12 | 17/12 |
 | 17/12 – 18/12 | Dépôt, README, `.h`, issues (Jalon 1) | Tous | 18/12 | 18/12 |
-| 19/12 – 23/12 | Chaque module codé sur sa branche, PR relues | Chacun | 23/12 | |
-| 24/12 – 27/12 | Intégration : une vente complète, tag `v0.1` (Jalon 2) | Aaron, Matt | 27/12 | |
+| 19/12 – 23/12 | Chaque module codé sur sa branche, PR relues | Chacun | 23/12 | 24/12 |
+| 24/12 – 27/12 | Intégration : une vente complète, tag `v0.1` (Jalon 2) | Aaron, Matt | 27/12 | 24/12 |
 | 28/12 | Réunion 2 : point sur `v1.0` | Tous | 28/12 | |
 | 28/12 – 31/12 | Programme complet, tag `v1.0` | Tous | 31/12 | |
 | 01/01 – 02/01 | Évolutions `v1.1`, réunion 3, rapport, diaporama | Tous | 02/01 | |
@@ -73,7 +73,7 @@ La colonne **Réel** se remplit au fur et à mesure, avec une raison en cas de r
 
 | Version | Contenu | Date |
 |---|---|---|
-| `v0.1` | Une vente complète | |
+| `v0.1` | Une vente complète | 24/12/2026 |
 | `v1.0` | Tout le cahier des charges | |
 | `v1.1` | _Évolution choisie_ | |
 
@@ -89,6 +89,7 @@ Détail de chaque version dans [CHANGELOG.md](CHANGELOG.md) et dans les Releases
 ## Compiler et utiliser
 
 ```bash
+cd code         # le Makefile est dans le dossier code
 make            # compile (gcc -Wall -Wextra, sans avertissement)
 ./distributeur  # lance la machine
 make clean      # supprime les fichiers compilés
