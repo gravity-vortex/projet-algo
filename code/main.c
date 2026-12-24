@@ -10,39 +10,39 @@ int main() {
     int code_saisi;
     int choix_proprietaire;
     int choix_approvisionnement;
-    int caisse[NB_PIECES] = {0};
+    Caisse caisse = {{0}};
     Boisson stock[MAX_TYPE_BOISSON] = {0};
     int ventes[NB_JOURS][NB_BOISSONS] = {0};
     int jour = 0;
 
     printf("Entrez le code du proprietaire : ");
     code_proprietaire = saisir_entier(1, 9999);
-    initialiser_machine(caisse, stock);
+    initialiser_machine(caisse.pieces, stock);
     while (1) {
         afficher_menu();
         choix = saisir_entier(1, 9);
 
         switch (choix) {
             case 1:
-                vente(1, caisse, stock, ventes, jour);
+                vente(1, caisse.pieces, stock, ventes, jour);
                 break;
             case 2:
-                vente(2, caisse, stock, ventes, jour);
+                vente(2, caisse.pieces, stock, ventes, jour);
                 break;
             case 3:
-                vente(3, caisse, stock, ventes, jour);
+                vente(3, caisse.pieces, stock, ventes, jour);
                 break;
             case 4:
-                vente(4, caisse, stock, ventes, jour);
+                vente(4, caisse.pieces, stock, ventes, jour);
                 break;
             case 5:
-                vente(5, caisse, stock, ventes, jour);
+                vente(5, caisse.pieces, stock, ventes, jour);
                 break;
             case 8:
                 printf("veuillez entrer le code du proprietaire : ");
                 code_saisi = saisir_entier(1, 9999);
                 if (code_saisi == code_proprietaire) {
-                    afficher_etat_caisse(caisse, NB_PIECES);
+                    afficher_etat_caisse(caisse.pieces, NB_PIECES);
                 } 
                 else {
                     printf("Code incorrect. Accès refusé.\n");
