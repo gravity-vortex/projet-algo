@@ -63,4 +63,4 @@ Comme les pièces du client sont mises dans la caisse avant, on peut s'en servir
 
 ## Utilisation de l'IA
 
-J'ai utilisé Claude pour m'aider à écrire le code du module, comprendre Git/GitHub et faire cette fiche. J'ai relu et testé le code.
+J'ai utilisé Claude pour comprendre Git/GitHub et faire la structure de cette fiche. Elle m'a aussi aidé à comprendre certains points de la consigne que je n'arrivais pas à comprendre.
