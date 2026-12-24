@@ -20,7 +20,7 @@ int main() {
     initialiser_machine(caisse, stock);
     while (1) {
         afficher_menu();
-        choix = saisir_entier(1, 7);
+        choix = saisir_entier(1, 9);
 
         switch (choix) {
             case 1:
@@ -38,7 +38,7 @@ int main() {
             case 5:
                 vente(5, caisse, stock, ventes, jour);
                 break;
-            case 6:
+            case 8:
                 printf("veuillez entrer le code du proprietaire : ");
                 code_saisi = saisir_entier(1, 9999);
                 if (code_saisi == code_proprietaire) {
@@ -48,7 +48,7 @@ int main() {
                     printf("Code incorrect. Accès refusé.\n");
                 }
                 break;
-            case 7:
+            case 9:
                 printf("veuillez entrer le code du proprietaire : ");
                 code_saisi = saisir_entier(1, 9999);
                 if (code_saisi == code_proprietaire) {
