@@ -11,14 +11,23 @@ On travaille en centimes avec des int (par exemple 120 pour 1,20 euro) pour évi
 
 ## Comment la caisse est stockée
 
-La caisse est un tableau de 6 cases (NB_PIECES = 6). Chaque case compte le nombre de pièces d'une valeur :
+La caisse est une structure Caisse, écrite comme la structure Boisson du module boissons. Elle contient un tableau de 6 cases (NB_PIECES = 6) :
+
+```c
+typedef struct
+{
+    int pieces[NB_PIECES];
+} Caisse;
+```
+
+Chaque case du tableau pieces compte le nombre de pièces d'une valeur :
 
 | Case | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
 | Pièce | 2 € | 1 € | 0,50 € | 0,20 € | 0,10 € | 0,05 € |
 | Valeur (centimes) | 200 | 100 | 50 | 20 | 10 | 5 |
 
-Dans le main on la déclare avec : int caisse[NB_PIECES] = {0};
+Dans le main on la déclare avec : Caisse caisse = {{0}}; puis on donne caisse.pieces aux fonctions (par exemple afficher_etat_caisse(caisse.pieces, NB_PIECES)).
 
 Le paiement du client et la monnaie à rendre sont aussi des tableaux de 6 cases rangés pareil.
 
