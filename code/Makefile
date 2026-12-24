@@ -1,8 +1,6 @@
 CFLAGS = -Wall -Wextra -g
 
 all: distributeur
-		$(MAKE) clean
-		./distributeur
 
 distributeur: main.o interface.o boissons.o caisse.o stats.o
 		gcc main.o interface.o boissons.o caisse.o stats.o -o distributeur
@@ -10,7 +8,7 @@ distributeur: main.o interface.o boissons.o caisse.o stats.o
 main.o: main.c interface.h boissons.h caisse.h stats.h
 		gcc $(CFLAGS) -c main.c -o main.o
 
-interface.o: interface.c interface.h
+interface.o: interface.c interface.h boissons.h caisse.h stats.h
 		gcc $(CFLAGS) -c interface.c -o interface.o
 
 boissons.o: boissons.c boissons.h
@@ -19,10 +17,10 @@ boissons.o: boissons.c boissons.h
 caisse.o: caisse.c caisse.h
 		gcc $(CFLAGS) -c caisse.c -o caisse.o
 
-stats.o: stats.c stats.h
+stats.o: stats.c stats.h boissons.h
 		gcc $(CFLAGS) -c stats.c -o stats.o
 
 clean:
-		rm -f main.o interface.o boissons.o caisse.o stats.o
+		rm -f main.o interface.o boissons.o caisse.o stats.o distributeur
 
 .PHONY: all clean
