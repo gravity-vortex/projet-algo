@@ -38,3 +38,20 @@ void afficher_menu_approvisionnement() {
 void afficher_montant_en_euros(int centimes) {
     printf("%d\n", centimes/100);
 }
+
+
+
+int saisir_entier(int min, int max) {
+    int nombre;
+    int resultat;
+
+    resultat = scanf("%d", &nombre);
+
+    while (resultat != 1 || nombre < min || nombre > max) {
+        scanf("%*s");
+        printf("Erreur, entrez un nombre entre %d et %d : ", min, max);
+        resultat = scanf("%d", &nombre);
+    }
+
+    return nombre;
+}
