@@ -36,9 +36,8 @@ void afficher_menu_approvisionnement() {
 }
 
 void afficher_montant_en_euros(int centimes) {
-    printf("%d\n", centimes/100);
+    printf("%d,%02d EUR", centimes / 100, centimes % 100);
 }
-
 
 
 int saisir_entier(int min, int max) {
