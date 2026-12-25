@@ -4,6 +4,7 @@
 #include "boissons.h"
 
 #define NB_JOURS 7
+#define NB_BOISSONS 5
 
 void initialiser_ventes(int ventes[NB_JOURS][MAX_TYPE_BOISSON]);
 void ajouter_vente(int ventes[NB_JOURS][MAX_TYPE_BOISSON],int jour, int boisson);
