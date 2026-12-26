@@ -60,10 +60,11 @@ Le responsable de chaque module est aussi nommé en tête de ses fichiers.
 | 17/12 | Réunion 1 : écrire les 4 `.h` ensemble | Tous | 17/12 | 17/12 |
 | 17/12 – 18/12 | Dépôt, README, `.h`, issues (Jalon 1) | Tous | 18/12 | 18/12 |
 | 19/12 – 23/12 | Chaque module codé sur sa branche, PR relues | Chacun | 23/12 | 24/12 |
+| 19/12 | Réunion 2 : avancement des modules | Tous | 28/12 | 19/12 |
 | 24/12 – 27/12 | Intégration : une vente complète, tag `v0.1` (Jalon 2) | Aaron, Matt | 27/12 | 24/12 |
-| 28/12 | Réunion 2 : point sur `v1.0` | Tous | 28/12 | |
+| 28/12 | Réunion 3 : point sur `v1.0` | Tous | 28/12 | |
 | 28/12 – 31/12 | Programme complet, tag `v1.0` | Tous | 31/12 | |
-| 01/01 – 02/01 | Évolutions `v1.1`, réunion 3, rapport, diaporama | Tous | 02/01 | |
+| 01/01 – 02/01 | Évolutions `v1.1`, rapport, diaporama | Tous | 02/01 | |
 | 03/01 | Rendu final | Théo | 03/01 | |
 | 04/01 | Soutenance | Tous | 04/01 | |
 
@@ -89,10 +90,10 @@ Détail de chaque version dans [CHANGELOG.md](CHANGELOG.md) et dans les Releases
 ## Compiler et utiliser
 
 ```bash
-cd code         # le Makefile est dans le dossier code
-make            # compile (gcc -Wall -Wextra, sans avertissement)
-./distributeur  # lance la machine
-make clean      # supprime les fichiers compilés
+cd code              # le Makefile est dans le dossier code
+make                 # compile (gcc -Wall -Wextra, sans avertissement)
+../bin/distributeur  # lance la machine (l'exécutable est créé dans bin/)
+make clean           # supprime les fichiers compilés
 ```
 
 ## Documents
