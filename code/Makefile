@@ -1,26 +1,32 @@
 CFLAGS = -Wall -Wextra -g
+OBJ_DIR = ../obj
+BIN_DIR = ../bin
+OBJS = $(OBJ_DIR)/main.o $(OBJ_DIR)/interface.o $(OBJ_DIR)/boissons.o $(OBJ_DIR)/caisse.o $(OBJ_DIR)/stats.o
 
-all: distributeur
+all:  $(BIN_DIR)/distributeur
 
-distributeur: main.o interface.o boissons.o caisse.o stats.o
-		gcc main.o interface.o boissons.o caisse.o stats.o -o distributeur
+directories:
+	mkdir -p $(OBJ_DIR) $(BIN_DIR)
 
-main.o: main.c interface.h boissons.h caisse.h stats.h
-		gcc $(CFLAGS) -c main.c -o main.o
+ $(BIN_DIR)/distributeur: directories $(OBJS)
+		gcc $(OBJS) -o $(BIN_DIR)/distributeur
 
-interface.o: interface.c interface.h boissons.h caisse.h stats.h
-		gcc $(CFLAGS) -c interface.c -o interface.o
+$(OBJ_DIR)/main.o: main.c interface.h boissons.h caisse.h stats.h
+		gcc $(CFLAGS) -c main.c -o $(OBJ_DIR)/main.o
 
-boissons.o: boissons.c boissons.h
-		gcc $(CFLAGS) -c boissons.c -o boissons.o
+$(OBJ_DIR)/interface.o: interface.c interface.h boissons.h caisse.h stats.h
+		gcc $(CFLAGS) -c interface.c -o $(OBJ_DIR)/interface.o
 
-caisse.o: caisse.c caisse.h
-		gcc $(CFLAGS) -c caisse.c -o caisse.o
+$(OBJ_DIR)/boissons.o: boissons.c boissons.h
+		gcc $(CFLAGS) -c boissons.c -o $(OBJ_DIR)/boissons.o
 
-stats.o: stats.c stats.h boissons.h
-		gcc $(CFLAGS) -c stats.c -o stats.o
+$(OBJ_DIR)/caisse.o: caisse.c caisse.h
+		gcc $(CFLAGS) -c caisse.c -o $(OBJ_DIR)/caisse.o
+
+$(OBJ_DIR)/stats.o: stats.c stats.h boissons.h
+		gcc $(CFLAGS) -c stats.c -o $(OBJ_DIR)/stats.o
 
 clean:
-		rm -f main.o interface.o boissons.o caisse.o stats.o distributeur
+		rm -f $(OBJS) $(BIN_DIR)/distributeur
 
-.PHONY: all clean
+.PHONY: all clean directories
