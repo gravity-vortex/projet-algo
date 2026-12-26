@@ -23,7 +23,7 @@ $(OBJ_DIR)/boissons.o: boissons.c boissons.h
 $(OBJ_DIR)/caisse.o: caisse.c caisse.h
 		gcc $(CFLAGS) -c caisse.c -o $(OBJ_DIR)/caisse.o
 
-$(OBJ_DIR)/stats.o: stats.c stats.h boissons.h
+$(OBJ_DIR)/stats.o: stats.c stats.h interface.h boissons.h caisse.h
 		gcc $(CFLAGS) -c stats.c -o $(OBJ_DIR)/stats.o
 
 clean:

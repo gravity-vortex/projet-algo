@@ -104,4 +104,4 @@ make clean      # supprime les fichiers compilés
 
 ## Usage de l'IA
 
-Nous avons utilisé Claude (Anthropic) pour nous aider à organiser le projet : rédaction et relecture des issues, explications sur Git et sur le C.
+Nous avons utilisé Claude (Anthropic) pour nous aider à organiser le projet : rédaction et relecture des issues, explications sur Git et sur le C. Claude a aussi écrit une partie du code (dans `stats.c`, voir la fiche du module, et la correction de `saisir_entier`) et aidé à rédiger des fiches de module.

@@ -1,6 +1,7 @@
 //Module Statistiques - Responsable : Alexis TAN
 #include <stdio.h>
 #include "stats.h"
+#include "interface.h"
 
 void initialiser_ventes(int ventes[NB_JOURS][MAX_TYPE_BOISSON])
 {
@@ -56,11 +57,15 @@ void afficher_bilan_jour(int ventes[NB_JOURS][MAX_TYPE_BOISSON], Boisson catalog
     {
         nb_vendus = ventes[jour][boisson];
         recette = nb_vendus * catalogue[boisson].prix;
-        printf("%-12s : %d vendu(s), %d,%02d euros\n", catalogue[boisson].nom, nb_vendus, recette / 100, recette % 100);
+        printf("%-12s : %d vendu(s), ", catalogue[boisson].nom, nb_vendus);
+        afficher_montant_en_euros(recette);
+        printf("\n");
     }
 
     total = calculer_recettes(ventes, catalogue, jour);
-    printf("Recette du jour : %d,%02d euros\n", total / 100, total % 100);
+    printf("Recette du jour : ");
+    afficher_montant_en_euros(total);
+    printf("\n");
 }
 
 void afficher_bilan_semaine(int ventes[NB_JOURS][MAX_TYPE_BOISSON], Boisson catalogue[MAX_TYPE_BOISSON])
@@ -71,6 +76,32 @@ void afficher_bilan_semaine(int ventes[NB_JOURS][MAX_TYPE_BOISSON], Boisson cata
 
     printf("Bilan de la semaine\n");
 
+    // Titres des colonnes
+    printf("%-6s", "Jour");
+    for (int boisson = 0; boisson < MAX_TYPE_BOISSON; boisson++)
+    {
+        printf("%11s", catalogue[boisson].nom);
+    }
+    printf("   Recette\n");
+
+    // Une ligne par jour : les ventes de chaque boisson, puis la recette
+    for (int jour = 0; jour < NB_JOURS; jour++)
+    {
+        printf("%-6d", jour + 1);
+        for (int boisson = 0; boisson < MAX_TYPE_BOISSON; boisson++)
+        {
+            printf("%11d", ventes[jour][boisson]);
+        }
+
+        recette = calculer_recettes(ventes, catalogue, jour);
+        total = total + recette;
+        printf("   ");
+        afficher_montant_en_euros(recette);
+        printf("\n");
+    }
+
+    // Derniere ligne : total vendu de chaque boisson, puis recette de la semaine
+    printf("%-6s", "Total");
     for (int boisson = 0; boisson < MAX_TYPE_BOISSON; boisson++)
     {
         nb_vendus = 0;
@@ -78,11 +109,9 @@ void afficher_bilan_semaine(int ventes[NB_JOURS][MAX_TYPE_BOISSON], Boisson cata
         {
             nb_vendus = nb_vendus + ventes[jour][boisson];
         }
-
-        recette = nb_vendus * catalogue[boisson].prix;
-        total = total + recette;
-        printf("%-12s : %d vendu(s), %d,%02d euros\n", catalogue[boisson].nom, nb_vendus, recette / 100, recette % 100);
+        printf("%11d", nb_vendus);
     }
-
-    printf("Recette de la semaine : %d,%02d euros\n", total / 100, total % 100);
+    printf("   ");
+    afficher_montant_en_euros(total);
+    printf("\n");
 }
