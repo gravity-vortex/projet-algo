@@ -29,7 +29,7 @@ Tous les montants sont des entiers en centimes (120 pour 1,20 euro). Avec des r�
 
 1. `scanf("%d", &nombre)` lit un nombre. Il renvoie 1 si la lecture a marché, 0 si l'utilisateur a tapé autre chose (par exemple `abc`).
 2. Le `while` recommence tant que la saisie est mauvaise : ce n'est pas un nombre (`resultat != 1`) ou il est hors limites.
-3. `scanf("%*s")` lit le mot tapé de travers et le jette (le `*` veut dire "ne pas le stocker"). Sans ça, `scanf` relirait `abc` sans arrêt.
+3. Si ce n'est pas un nombre (`resultat != 1`), `scanf("%*s")` lit le mot tapé de travers et le jette (le `*` veut dire "ne pas le stocker"). Sans ça, `scanf` relirait `abc` sans arrêt. Si c'est un nombre hors limites (par exemple `0000`), il a déjà été lu : il n'y a rien à jeter.
 4. On affiche l'erreur, on relit, et on sort quand la saisie est bonne.
 
 Grâce à cette fonction, le programme ne plante jamais sur une saisie invalide.
@@ -63,7 +63,7 @@ La fonction `vente` suit 4 étapes :
 
 - `saisir_entier` accepte `3abc` comme `3` : `scanf` lit le nombre et le reste est jeté.
 - Les prix et les noms des boissons sont écrits en dur dans `afficher_menu` et `initialiser_machine` : si on change un prix, il faut le changer à plusieurs endroits.
-- Les accents du menu peuvent mal s'afficher selon le terminal.
+- Les accents et le symbole € sont en UTF-8. Sous Windows, le `main` règle la console avec `SetConsoleOutputCP(65001)`. Sur un autre terminal, ils peuvent mal s'afficher s'il n'est pas en UTF-8.
 
 ## Utilisation de l'IA
 

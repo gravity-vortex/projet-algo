@@ -1,4 +1,7 @@
 #include <stdio.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #include "interface.h"
 #include "boissons.h"
 #include "caisse.h"
@@ -14,6 +17,10 @@ int main() {
     Boisson stock[MAX_TYPE_BOISSON] = {0};
     int ventes[NB_JOURS][NB_BOISSONS] = {0};
     int jour = 0;
+
+#ifdef _WIN32
+    SetConsoleOutputCP(65001); // console Windows en UTF-8 (accents et symbole euro)
+#endif
 
     printf("Entrez le code du proprietaire : ");
     code_proprietaire = saisir_entier(1, 9999);
