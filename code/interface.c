@@ -47,7 +47,9 @@ int saisir_entier(int min, int max) {
     resultat = scanf("%d", &nombre);
 
     while (resultat != 1 || nombre < min || nombre > max) {
-        scanf("%*s");
+        if (resultat != 1) {
+            scanf("%*s"); // jette le mot tape de travers (ex : abc)
+        }
         printf("Erreur, entrez un nombre entre %d et %d : ", min, max);
         resultat = scanf("%d", &nombre);
     }
