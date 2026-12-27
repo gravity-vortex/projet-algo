@@ -21,15 +21,34 @@ Les ventes sont dans un tableau à 2 dimensions : `int ventes[NB_JOURS][MAX_TYPE
 
 Les colonnes sont dans le même ordre que le tableau des boissons (module boissons), ce qui permet de retrouver le nom et le prix de chaque colonne.
 
+Exemple : le jour 1, on vend 3 cappuccinos et 1 potage. La ligne 0 du tableau devient :
+
+| | cappuccino | expresso | chocolat | thé citron | potage |
+|---|---|---|---|---|---|
+| ventes[0] | 3 | 0 | 0 | 0 | 1 |
+
+Donc `ventes[0][0]` vaut 3 et `ventes[0][4]` vaut 1. Recette du jour : 3 × 80 + 1 × 180 = 420 centimes, soit 4,20 euros.
+
 ## Les fonctions
 
-| Fonction | Retour | Ce qu'elle fait |
-|---|---|---|
-| initialiser_ventes | void | Met toutes les cases du tableau à 0 |
-| ajouter_vente | void | Ajoute 1 dans la case du jour et de la boisson. Ne fait rien si le jour ou la boisson n'existe pas |
-| calculer_recettes | int | Renvoie la recette d'un jour en centimes, ou -1 si le jour n'existe pas |
-| afficher_bilan_jour | void | Affiche pour chaque boisson le nombre vendu et la recette, puis la recette du jour |
-| afficher_bilan_semaine | void | Additionne les 7 jours pour chaque boisson, puis affiche la recette de la semaine |
+| Fonction | Reçoit | Retour | Ce qu'elle fait |
+|---|---|---|---|
+| initialiser_ventes | ventes | void | Met toutes les cases du tableau à 0 |
+| ajouter_vente | ventes, jour, boisson | void | Ajoute 1 dans la case du jour et de la boisson. Ne fait rien si le jour ou la boisson n'existe pas |
+| calculer_recettes | ventes, catalogue, jour | int | Renvoie la recette d'un jour en centimes, ou -1 si le jour n'existe pas |
+| afficher_bilan_jour | ventes, catalogue, jour | void | Affiche pour chaque boisson le nombre vendu et la recette, puis la recette du jour |
+| afficher_bilan_semaine | ventes, catalogue | void | Affiche un tableau : une ligne par jour avec sa recette, puis une ligne Total avec la recette de la semaine |
+
+- `ventes` : le tableau 2D des ventes
+- `catalogue` : le tableau des boissons (nom et prix)
+- `jour` : le numéro du jour, de 0 à 6
+- `boisson` : le numéro de la colonne, de 0 à 4
+
+## Liens avec les autres modules
+
+- **Boissons** : fournit la structure `Boisson`, avec le nom et le prix de chaque boisson.
+- **Interface** : `vente` appelle `ajouter_vente` quand la boisson est servie, et `cloturer_journee` appelle les bilans. En retour, stats utilise `afficher_montant_en_euros` pour écrire les montants.
+- **main** : déclare le tableau `ventes` et la variable `jour`.
 
 ## Comment se passe une clôture
 
@@ -48,6 +67,8 @@ La fonction `cloturer_journee` (module interface) utilise le module stats :
 | ajouter_vente avec un jour ou une boisson qui n'existe pas | la recette ne change pas | ok |
 | calculer_recettes pour le jour 7 (les jours vont de 0 à 6) | -1 | ok |
 | afficher_bilan_jour pour le jour 7 | "Jour invalide." | ok |
+| 3 cappuccinos et 1 potage, puis bilan du jour | 4,20 EUR, et 0 pour les autres boissons | ok |
+| Bilan de la semaine avec des ventes les jours 1, 3 et 7 | Tableau aligné, total égal à la somme des 7 recettes (7,20 EUR) | ok |
 | Compilation avec gcc -Wall -Wextra | Pas de warning | ok |
 
 ## Limites
@@ -58,4 +79,4 @@ La fonction `cloturer_journee` (module interface) utilise le module stats :
 
 ## Utilisation de l'IA
 
-J'ai utilisé Claude (Anthropic) pour rédiger cette fiche à partir de mon code et préparer les tests.
+J'ai utilisé Claude (Anthropic) pour rédiger cette fiche et préparer les tests. Claude a aussi écrit `initialiser_ventes`, `ajouter_vente` et l'affichage en tableau de `afficher_bilan_semaine`.
