@@ -18,17 +18,16 @@ int boisson_init_stock(Boisson stock[], char* nom, int prix, int quantitee)
     {
         if (strcmp(stock[i].nom, nom) == 0)
         {
-            stock[i].prix = prix;
             if (stock[i].quantitee > INT_MAX - quantitee)
             {
                 return -1; // depassement de capacité
             }
             else
             {
+                stock[i].prix = prix;
                 stock[i].quantitee += quantitee;
                 return i;
             }
-            return i;
         }
     }
     for(int i=0; i<MAX_TYPE_BOISSON; i++)
