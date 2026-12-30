@@ -1,6 +1,7 @@
 //Module Interface - Responsable : Aaron EUSTACHE
 #include <stdio.h>
 #include "interface.h"
+#include "windows.h"
 
 void afficher_menu() {
     printf("=== Menu des boissons ===\n");
@@ -138,6 +139,7 @@ void vente(int numero, int caisse[], Boisson stock[], int ventes[NB_JOURS][NB_BO
         }
         boisson_vente(stock, stock[indice].nom);
         ajouter_vente(ventes, jour, indice);
+        animation_preparation(stock[indice].nom);
         printf("Voici votre %s. Bonne degustation !\n", stock[indice].nom);
     }
     else {
@@ -173,4 +175,21 @@ int cloturer_journee(int ventes[NB_JOURS][NB_BOISSONS], Boisson stock[], int jou
     }
 
     return jour;
+}
+
+void animation_preparation(char *nom) {
+    printf("Preparation de votre %s\n", nom);
+
+    printf("[");
+    Sleep(700);
+    printf("=====");
+    Sleep(700);
+    printf("=====");
+    Sleep(700);
+    printf("=====");
+    Sleep(700);
+    printf("=====");
+    printf("] 100%%\n");
+
+    printf("C'est pret !\n");
 }
