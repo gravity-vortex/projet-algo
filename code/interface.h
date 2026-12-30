@@ -17,5 +17,6 @@ void initialiser_machine(int caisse[], Boisson stock[]);
 void vente(int numero, int caisse[], Boisson stock[], int ventes[NB_JOURS][NB_BOISSONS], int jour);
 void approvisionner(int numero, Boisson stock[]);
 int cloturer_journee(int ventes[NB_JOURS][NB_BOISSONS], Boisson stock[], int jour);
+void animation_preparation(char *nom);
 
 #endif // INTERFACE_H
