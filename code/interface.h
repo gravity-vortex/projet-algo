@@ -16,6 +16,7 @@ int saisir_entier(int min, int max);
 void initialiser_machine(int caisse[], Boisson stock[]);
 void vente(int numero, int caisse[], Boisson stock[], int ventes[NB_JOURS][NB_BOISSONS], int jour);
 void approvisionner(int numero, Boisson stock[]);
+void afficher_stock(Boisson stock[]);
 int cloturer_journee(int ventes[NB_JOURS][NB_BOISSONS], Boisson stock[], int jour);
 
 #endif // INTERFACE_H
