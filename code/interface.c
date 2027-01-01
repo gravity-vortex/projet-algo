@@ -1,5 +1,6 @@
 //Module Interface - Responsable : Aaron EUSTACHE
 #include <stdio.h>
+#include <string.h>
 #include "interface.h"
 #include "windows.h"
 
@@ -19,9 +20,10 @@ void afficher_menu() {
 void afficher_menu_proprietaire() {
     printf("=== Menu propriétaire ===\n");
     printf("1. approvisionner\n");
-    printf("2. clôturer la journée\n");
-    printf("3.  arrêter la machine\n");
-    printf("4. Retour au menu principal\n");
+    printf("2. afficher le stock\n");
+    printf("3. clôturer la journée\n");
+    printf("4. arrêter la machine\n");
+    printf("5. Retour au menu principal\n");
     printf("Que souhaitez-vous faire ?\n");
 }
 
@@ -157,6 +159,20 @@ void approvisionner(int numero, Boisson stock[]) {
     quantite = saisir_entier(1, 1000);
     boisson_init_stock(stock, stock[indice].nom, boisson_prix(stock, stock[indice].nom), quantite);
     printf("Stock de %s : %d\n", stock[indice].nom, boisson_quantitee(stock, stock[indice].nom));
+}
+
+// Affiche le stock restant de chaque boisson
+void afficher_stock(Boisson stock[]) {
+    printf("=== Etat du stock ===\n");
+    for(int i=0; i < MAX_TYPE_BOISSON; i++) {
+        if (strcmp(stock[i].nom,"") != 0){
+            printf("%-20s : %10d restant%c\n", 
+                stock[i].nom, 
+                stock[i].quantitee,
+                stock[i].quantitee > 1 ? 's' : ' '
+            );
+        }
+    }
 }
 
 // Cloture la journee : bilan du jour, puis passage au jour suivant

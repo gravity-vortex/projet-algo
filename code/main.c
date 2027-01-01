@@ -60,7 +60,7 @@ int main() {
                 code_saisi = saisir_entier(1, 9999);
                 if (code_saisi == code_proprietaire) {
                     afficher_menu_proprietaire();
-                    choix_proprietaire = saisir_entier(1, 4);
+                    choix_proprietaire = saisir_entier(1, 5);
                     switch (choix_proprietaire) {
                         case 1:
                             afficher_menu_approvisionnement();
@@ -88,12 +88,15 @@ int main() {
                             }
                             break;
                         case 2:
-                            jour = cloturer_journee(ventes, stock, jour);
+                            afficher_stock(stock);
                             break;
                         case 3:
+                            jour = cloturer_journee(ventes, stock, jour);
+                            break;
+                        case 4:
                             printf("Arrêt de la machine...\n");
                             return 0; 
-                        case 4:
+                        case 5:
                             break; 
                         default:
                             printf("Choix invalide. Veuillez réessayer.\n");
