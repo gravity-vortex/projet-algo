@@ -120,8 +120,15 @@ void vente(int numero, int caisse[], Boisson stock[], int ventes[NB_JOURS][NB_BO
 
     // 3. Paiement piece par piece
     while (total < prix) {
-        printf("Inserez une piece (200, 100, 50, 20, 10 ou 5 centimes) : ");
-        piece = saisir_entier(1, 200);
+        printf("Inserez une piece (2€, 1€, 50c, 20c, 10c ou 5c) : ");
+        piece = saisir_entier(1, 50);
+        // 2 et 1 sont des euros : on les passe en centimes
+        if (piece == 2) {
+            piece = 200;
+        }
+        else if (piece == 1) {
+            piece = 100;
+        }
         case_piece = indice_piece(piece);
         if (case_piece == -1) {
             printf("Piece refusee.\n");
